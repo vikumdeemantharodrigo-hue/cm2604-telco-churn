@@ -65,6 +65,15 @@ def run_eda(path):
     plt.savefig(f"{FIG_DIR}/fig2_contract_and_internetservice_churn.png", dpi=300)
     plt.close()
 
+    for col in ["Contract", "InternetService"]:
+        rates = (
+                pd.crosstab(df[col], df["Churn"], normalize="index") * 100
+        ).round(2)
+        counts = pd.crosstab(df[col], df["Churn"])
+        print(f"\n=== {col}: Counts & Within-Group Churn % ===")
+        print(counts)
+        print(rates)
+
     #figure 03 tenure and monthly charges by churn
     fig,axes=plt.subplots(1,2,figsize=(12,4))
     sns.boxplot(data=df,y="tenure",x="Churn",ax=axes[0], palette=["#2b5c8f", "#d95f02"],hue="Churn",legend=False)
